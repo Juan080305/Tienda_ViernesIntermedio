@@ -21,6 +21,8 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 4 | CRUD de categorías y Firebase Storage | Ventana modal para agregar/modificar, eliminar con confirmación genérica, mensajes tipo *toast*, `rutinas.js` + `categoria.js`, subida de imágenes a Firebase (`StorageConfig`, `FirebaseStorageService`) |
 | 5 | CRUD de productos | Se replica todo el CRUD de categoría hacia la tabla `producto`: `Producto`, `ProductoRepository`, `ProductoService`, `ProductoController`, plantillas y `producto.js` |
 | 6 | Asociaciones JPA y página de inicio con tarjetas | `@ManyToOne` Producto → Categoria y `@OneToMany` Categoria → productos; `IndexController` con pestañas por categoría (`/consultas/{idCategoria}`) y productos en tarjetas Bootstrap |
+| 7 | Caso práctico 1 | Evaluación en un proyecto aparte; no hubo cambios en este repositorio esa semana |
+| 8 | Consultas | Misma consulta por rango de precios hecha de 3 formas: derivada, JPQL y SQL nativa; `ConsultaController`; fragmento reutilizable `formConsulta(color, texto, ruta)`; **Práctica 2**: consulta propia de productos por existencias |
 
 ### Comentarios personales
 
@@ -47,6 +49,12 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   `Categoria`; por eso el `select` del formulario se llama `categoria.idCategoria`. Lo más interesante fue que
   `categoria.getProductos()` trae los productos sin escribir ninguna consulta. Las tarjetas ya traen el
   botón del carrito, que se programa más adelante en el curso.
+- **Semana 7:** caso práctico 1 (evaluación individual en otro proyecto).
+- **Semana 8:** la misma consulta de tres maneras. La derivada sale "gratis" por el nombre del método, la
+  JPQL trabaja sobre las clases y la nativa es SQL puro del motor (útil si la solución es solo para un motor
+  como Oracle o SQL Server, como explicó el profesor). También me gustó factorizar los tres formularios en
+  un solo fragmento que recibe parámetros. Para la práctica 2 hice una consulta derivada de inventario bajo:
+  `findByExistenciasLessThanEqualOrderByExistenciasAsc`.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian
