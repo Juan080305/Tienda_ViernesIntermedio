@@ -1,56 +1,40 @@
 package com.tienda;
 
+import com.tienda.domain.Ruta;
+import com.tienda.service.RutaService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
-//Semana 9: introducción a la seguridad con usuarios en memoria
+//Semana 10: las rutas, los roles y los usuarios ahora se leen de la base de datos
 /**
  *
  * @author jjtijerino
  */
 @Configuration
 public class SecurityConfig {
-    //Las rutas del sitio web y sus roles de acceso.
 
-    //Rutas públicas
-    public static final String[] PUBLIC_URLS = {
-        "/", "/index", "/consultas/**", "/carrito/**", "/registro/**",
-        "/login", "/acceso_denegado", "/fav/**", "/js/**", "/css/**", "/webjars/**"
-    };
-
-    //Rutas del rol USUARIO -autenticada-
-    public static final String[] USUARIO_URLS = {
-        "/facturar/carrito"
-    };
-
-    //Rutas del rol VENDEDOR o ADMIN
-    public static final String[] VENDEDOR_OR_ADMIN_URLS = {
-        "/categoria/listado", "/producto/listado", "/usuario/listado"
-    };
-
-    //Rutas del rol ADMIN
-    public static final String[] ADMIN_URLS = {
-        "/categoria/**", "/producto/**", "/usuario/**", "/admin/**"
-    };
-
-    //Se define el los niveles de autorización y autenticación...
+    //Se define los niveles de autorización y autenticación leyendo la tabla ruta
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(request -> request
-                .requestMatchers(PUBLIC_URLS).permitAll()
-                .requestMatchers(USUARIO_URLS).hasRole("USUARIO")
-                .requestMatchers(VENDEDOR_OR_ADMIN_URLS).hasAnyRole("VENDEDOR", "ADMIN")
-                .requestMatchers(ADMIN_URLS).hasRole("ADMIN")
-                .anyRequest().authenticated()
-        ).formLogin(form -> form
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, @Lazy RutaService rutaService) throws Exception {
+        var rutas = rutaService.getRutas();
+        http.authorizeHttpRequests(request -> {
+            for (Ruta ruta : rutas) {
+                if (ruta.isRequiereRol()) {
+                    request.requestMatchers(ruta.getRuta()).hasRole(ruta.getRol().getRol());
+                } else {
+                    request.requestMatchers(ruta.getRuta()).permitAll();
+                }
+            }
+            request.anyRequest().authenticated();
+        }).formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
                 .defaultSuccessUrl("/", true)
@@ -77,21 +61,11 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    //Este método crea 3 usuario con 3 roles en memoria
-    @Bean
-    public UserDetailsService users(PasswordEncoder passwordEncoder) {
-        UserDetails usuario1 = User.builder().username("juan")
-                .password(passwordEncoder.encode("123"))
-                .roles("ADMIN")
-                .build();
-        UserDetails usuario2 = User.builder().username("rebeca")
-                .password(passwordEncoder.encode("456"))
-                .roles("VENDEDOR")
-                .build();
-        UserDetails usuario3 = User.builder().username("pedro")
-                .password(passwordEncoder.encode("789"))
-                .roles("USUARIO")
-                .build();
-        return new InMemoryUserDetailsManager(usuario1, usuario2, usuario3);
+    //Se indica a Spring Security que los usuarios se buscan con UsuarioDetailsService y BCrypt
+    @Autowired
+    public void configurerGlobal(AuthenticationManagerBuilder build,
+            @Lazy PasswordEncoder passwordEncoder,
+            @Lazy UserDetailsService userDetailsService) throws Exception {
+        build.userDetailsService(userDetailsService).passwordEncoder(passwordEncoder);
     }
 }

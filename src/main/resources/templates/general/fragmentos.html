@@ -60,7 +60,10 @@
                         <!-- Semana 9: nombre del usuario y logout si está autenticado -->
                         <ul class="navbar-nav" sec:authorize="isAuthenticated()">
                             <li class="nav-item my-auto text-white px-2">
-                                <i class="fas fa-user"></i>
+                                <!-- Semana 10: la imagen la guarda UsuarioDetailsService en la sesión -->
+                                <img th:if="${session.imagenUsuario != null}" th:src="${session.imagenUsuario}"
+                                     alt="" height="40" width="40" class="rounded-circle me-1" style="object-fit: cover"/>
+                                <i th:unless="${session.imagenUsuario != null}" class="fas fa-user"></i>
                                 <span sec:authentication="name">Usuario</span>
                             </li>
                             <li class="nav-item my-auto">
