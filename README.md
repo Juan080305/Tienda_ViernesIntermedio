@@ -25,6 +25,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 8 | Consultas | Misma consulta por rango de precios hecha de 3 formas: derivada, JPQL y SQL nativa; `ConsultaController`; fragmento reutilizable `formConsulta(color, texto, ruta)`; **Práctica 2**: consulta propia de productos por existencias |
 | 9 | Introducción a la seguridad | Spring Security con 3 usuarios en memoria (juan/ADMIN, rebeca/VENDEDOR, pedro/USUARIO), `SecurityFilterChain` por eslabones, login/logout, página de acceso denegado y `sec:authorize` en el menú y los botones |
 | 10 | Seguridad con base de datos | Entidades `Usuario`, `Rol`, `Ruta`; `UsuarioDetailsService` (login contra la tabla usuario y roles `ROLE_`); `SecurityFilterChain` que arma los permisos recorriendo la tabla `ruta`; imagen del usuario en el menú |
+| 11 | CRUD de usuarios y registro | `UsuarioController` (modal agregar/modificar, eliminar), registro público con correo de activación (`RegistroController`, `RegistroService`, `CorreoService`), recordar contraseña, rol `USER` automático para usuarios nuevos |
 
 ### Comentarios personales
 
@@ -67,6 +68,10 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   claves en la BD están encriptadas con BCrypt. Observé que con los datos del script `/consultas/**`
   requiere el rol VENDEDOR, entonces un visitante sin sesión que toca una pestaña del inicio es enviado al
   login; si se quisiera abierta habría que cambiar esa fila de la tabla `ruta`.
+- **Semana 11:** el registro funciona en dos pasos: se crea el usuario inactivo con una clave temporal
+  aleatoria de 40 caracteres y se le envía un enlace por correo; al abrirlo escoge su contraseña (que se
+  guarda con BCrypt) y su foto.
+  El correo se envía con una cuenta de Gmail usando una contraseña de aplicación.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

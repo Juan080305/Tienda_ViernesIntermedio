@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <body>
+        <!-- 1 Fragmento con formulario unificado para agregar y modificar usuarios -->
+        <section th:fragment="formulario">
+            <div class="row py-4 mb-2 bg-light">
+                <div class="col-md-1">
+                </div>
+                <div class="col-md-3">
+                    <button type="button"
+                            class="btn btn-primary"
+                            sec:authorize="hasRole('ROLE_ADMIN')"
+                            data-bs-toggle="modal"
+                            data-bs-target="#usuarioModal"
+                            data-modo="agregar"
+                            th:data-titulo="#{usuario.agregar}">
+                        <i class="fa-solid fa-plus"></i>
+                        [[#{usuario.agregar}]]
+                    </button>
+                </div>
+            </div>
+            <div class="modal fade" id="usuarioModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <form id="usuarioForm" method="post" th:action="@{/usuario/guardar}" enctype="multipart/form-data">
+                            <div class="modal-header" id="usuarioModalHeader">
+                                <h5 class="modal-title" id="usuarioModalTitulo"></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{accion.cerrar}"></button>
+                            </div>
+                            <div class="modal-body">
+                                <input type="hidden" id="usuarioId" name="idUsuario"/>
+                                <input type="hidden" id="usuarioRutaImagen" name="rutaImagen"/>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioUsername">[[#{usuario.username}]]</label>
+                                        <input type="text" id="usuarioUsername" name="username" class="form-control" maxlength="30" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioPassword">[[#{usuario.password}]]</label>
+                                        <!-- Al modificar, si se deja en blanco se conserva la contraseña actual -->
+                                        <input type="password" id="usuarioPassword" name="password" class="form-control" maxlength="30"/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioNombre">[[#{usuario.nombre}]]</label>
+                                        <input type="text" id="usuarioNombre" name="nombre" class="form-control" maxlength="20" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioApellidos">[[#{usuario.apellidos}]]</label>
+                                        <input type="text" id="usuarioApellidos" name="apellidos" class="form-control" maxlength="30" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioCorreo">[[#{usuario.correo}]]</label>
+                                        <input type="email" id="usuarioCorreo" name="correo" class="form-control" maxlength="75" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioTelefono">[[#{usuario.telefono}]]</label>
+                                        <input type="tel" id="usuarioTelefono" name="telefono" class="form-control" maxlength="25"/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="usuarioActivo">[[#{usuario.activo}]]</label>
+                                        <input type="checkbox" id="usuarioActivo" name="activo" class="form-check-input"/>
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="usuarioImagenFile">[[#{usuario.imagen}]]</label>
+                                        <input type="file" id="usuarioImagenFile" name="imagenFile" class="form-control" accept="image/*"/>
+                                        <img id="usuarioPreview" class="d-none mt-2" th:alt="#{usuario.imagen}" height="200"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <i class="fa-solid fa-xmark"></i> [[#{accion.cerrar}]]
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2 Fragmento para mostrar el listado de usuarios -->
+        <section th:fragment="listado" class="p-3">
+            <div class="row p-3">
+                <div class="col-md-9">
+                    <div class="card p-2">
+                        <div class="card-header"><h4>[[#{usuario.listado}]]</h4></div>
+                        <div class="card-body">
+                            <div th:if="${usuarios != null and !usuarios.empty}">
+                                <table class="table table-striped table-hover">
+                                    <thead><tr><th>#</th>
+                                            <th>[[#{usuario.imagen}]]</th>
+                                            <th>[[#{usuario.username}]]</th>
+                                            <th>[[#{usuario.nombre}]]</th>
+                                            <th>[[#{usuario.correo}]]</th>
+                                            <th>[[#{usuario.telefono}]]</th>
+                                            <th>[[#{usuario.activo}]]</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="u : ${usuarios}">
+                                            <td>[[${u.idUsuario}]]</td>
+                                            <td><img th:if="${u.rutaImagen != null}" th:src="${u.rutaImagen}" alt="" height="50" width="50"
+                                                     class="rounded-circle" style="object-fit: cover"/></td>
+                                            <td>[[${u.username}]]</td>
+                                            <td>[[${u.nombre + ' ' + u.apellidos}]]</td>
+                                            <td>[[${u.correo}]]</td>
+                                            <td>[[${u.telefono}]]</td>
+                                            <td th:text="${u.activo} ? #{producto.estado.activa} : #{producto.estado.inactiva}"></td>
+                                            <td sec:authorize="hasRole('ROLE_ADMIN')" class="text-nowrap">
+                                                <button type="button" class="btn btn-danger"
+                                                        data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                        th:data-bs-id="${u.idUsuario}"
+                                                        th:data-bs-descripcion="${u.nombre + ' ' + u.apellidos}">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-warning"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#usuarioModal"
+                                                        data-modo="editar"
+                                                        th:data-titulo="#{accion.actualizar}"
+                                                        th:data-id="${u.idUsuario}"
+                                                        th:data-username="${u.username}"
+                                                        th:data-nombre="${u.nombre}"
+                                                        th:data-apellidos="${u.apellidos}"
+                                                        th:data-correo="${u.correo}"
+                                                        th:data-telefono="${u.telefono}"
+                                                        th:data-activo="${u.activo}"
+                                                        th:data-imagen="${u.rutaImagen != null ? u.rutaImagen : ''}">
+                                                    <i class="fas fa-pencil-alt"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center p-2" th:if="${usuarios == null or usuarios.empty}">
+                                <span>[[#{lista.vacia}]]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-success text-white mb-3">
+                        <div class="card-body"><h3>[[#{usuario.total}]]</h3>
+                            <h4 class="fs-2"><i class="fas fa-users"></i> [[${totalUsuarios}]]</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>
