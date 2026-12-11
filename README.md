@@ -19,6 +19,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 2 | Menú con Bootstrap e internacionalización | WebJars (Bootstrap, Font Awesome, jQuery), fragmentos Thymeleaf (`head`, `header`, `footer`), archivos `messages_*.properties` (es, en, fr, pt), `LocaleResolver` + `LocaleChangeInterceptor`, script `creaTablas.sql` |
 | 3 | Introducción a base de datos (JPA) y Aiven | Dependencias MySQL/JPA/Validation, conexión en `application.properties`, capas `Categoria` → `CategoriaRepository` → `CategoriaService` → `CategoriaController`, listado de categorías y base de datos en la nube con Aiven |
 | 4 | CRUD de categorías y Firebase Storage | Ventana modal para agregar/modificar, eliminar con confirmación genérica, mensajes tipo *toast*, `rutinas.js` + `categoria.js`, subida de imágenes a Firebase (`StorageConfig`, `FirebaseStorageService`) |
+| 5 | CRUD de productos | Se replica todo el CRUD de categoría hacia la tabla `producto`: `Producto`, `ProductoRepository`, `ProductoService`, `ProductoController`, plantillas y `producto.js` |
 
 ### Comentarios personales
 
@@ -38,6 +39,9 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   modificar (el JavaScript la llena con los `data-*` del botón) y la ventana de eliminar es genérica: recibe la
   ruta y el nombre del id. Las imágenes se suben a Firebase y en la tabla solo queda el URL firmado.
   Aprendí que el JSON de Firebase es una llave privada: no se debe subir a un repositorio público.
+- **Semana 5:** lo que con categorías duró dos semanas, con productos salió en una clase: se copian las
+  estructuras y se reemplaza `categoria` por `producto` (Ctrl+H) ajustando los atributos (precio en
+  `BigDecimal`, existencias, detalle). Ahí se nota el valor de entender bien la plantilla base.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian
