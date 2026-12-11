@@ -16,6 +16,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | Semana | Tema | Qué se hizo |
 |---|---|---|
 | 1 | Intro HTML, NetBeans, Git y Render | Proyecto Spring Boot `com.tienda`, `index.html`, páginas de ejemplo (`ejemplo2`, `multimedia`, `iframes`), `ProjectConfig`, `Dockerfile`, primer commit/push y despliegue en render.com |
+| 2 | Menú con Bootstrap e internacionalización | WebJars (Bootstrap, Font Awesome, jQuery), fragmentos Thymeleaf (`head`, `header`, `footer`), archivos `messages_*.properties` (es, en, fr, pt), `LocaleResolver` + `LocaleChangeInterceptor`, script `creaTablas.sql` |
 
 ### Comentarios personales
 
@@ -23,6 +24,9 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   solo dar *push* a GitHub, Render vuelve a compilar y publica el sitio con un URL público. Aprendí la
   estructura básica de un HTML (head, body, h1, h2, p, comentarios) y las etiquetas semánticas
   header/aside/section/footer. Ojo: el proyecto no se debe guardar dentro de OneDrive.
+- **Semana 2:** con los fragmentos de Thymeleaf ya no hay que repetir el menú en cada página: se escribe
+  una vez en `general/fragmentos.html` y se reutiliza con `th:replace`. La internacionalización me pareció
+  muy útil: los textos salen de `messages.properties` con `#{clave}` y cambian según `?lang=`.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

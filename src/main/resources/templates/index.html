@@ -1,36 +1,17 @@
 <!DOCTYPE html>
-<!-- Mi primera página del proyecto Tienda (semana 1)
-     Se arma con etiquetas básicas: encabezados h1/h2 y párrafos p,
-     y se le copió la estructura de ejemplo2 (header, aside, section, footer) -->
-<html>
-<head>
-    <title>TechShop</title>
-    <meta charset="UTF-8"/>
-    <link href="/css/estilos.css" rel="stylesheet" type="text/css"/>
-</head>
-<body>
-    <header>
-        <nav>
-            <a class="logo nav-link" href="/">TechShop</a>
-            <ul class="nav-menu">
-                <li class="nav-menu-item"><a class="nav-link menu-item" href="/ejemplo2">Mis Autos</a></li>
-                <li class="nav-menu-item"><a class="nav-link menu-item" href="/multimedia">Multimedia</a></li>
-                <li class="nav-menu-item"><a class="nav-link menu-item" href="/iframes">iFrames</a></li>
-            </ul>
-        </nav>
-    </header>
-    <aside>
-        <h1>Bienvenidos</h1>
-        <p>Proyecto Tienda - Viernes Intermedio</p>
-    </aside>
-    <section>
-        <h1>Bienvenido a TechShop</h1>
-        <p>Su tienda en línea con los mejores precios</p>
-        <h2>El producto del mes</h2>
-        <p>Impresora Eco Tank</p>
-    </section>
-    <footer>
-        Todos los Derechos Reservados TechShop 2025 &COPY;
-    </footer>
-</body>
+<!-- Esta es la página principal del sitio web TechShop -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-5 text-center">
+            <h1>[[#{aplicacion.titulo}]]</h1>
+            <p class="lead">[[#{plantilla.suTienda}]]</p>
+            <h2>[[#{index.nuestrosProductos}]]</h2>
+        </section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
 </html>
