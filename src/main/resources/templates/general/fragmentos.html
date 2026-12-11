@@ -7,12 +7,16 @@
         <title>TechShop</title>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <!-- Semana 12: token CSRF para las llamadas AJAX (addCart) -->
+        <meta name="_csrf" th:content="${_csrf?.token}"/>
+        <meta name="_csrf_header" th:content="${_csrf?.headerName}"/>
         <link rel="icon" type="image/png" sizes="16x16" th:href="@{/fav/favicon-16x16.png}"/>
         <link rel="icon" type="image/png" sizes="32x32" th:href="@{/fav/favicon-32x32.png}"/>
         <link rel="icon" type="image/png" sizes="96x96" th:href="@{/fav/favicon-96x96.png}"/>
         <link rel="icon" type="image/png" sizes="256x256" th:href="@{/fav/favicon-256x256.png}"/>
         <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
         <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+        <link th:href="@{/css/estilos.css}" rel="stylesheet"/>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
         <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
         <script th:src="@{/js/rutinas.js}"></script>
@@ -54,7 +58,9 @@
                                 </ul>
                             </li>
                         </ul>
-                        <div id="resultBlock">
+                        <!-- Semana 12: aquí se pinta el botón del carrito (y lo actualiza addCart por AJAX) -->
+                        <div id="resultBlock" class="d-flex">
+                            <div th:replace="~{carrito/fragmentos :: verCarrito}"></div>
                         </div>
                         <!-- Semana 9: opción de login si NO está autenticado -->
                         <ul class="navbar-nav" sec:authorize="!isAuthenticated()">

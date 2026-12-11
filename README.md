@@ -26,6 +26,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 9 | Introducción a la seguridad | Spring Security con 3 usuarios en memoria (juan/ADMIN, rebeca/VENDEDOR, pedro/USUARIO), `SecurityFilterChain` por eslabones, login/logout, página de acceso denegado y `sec:authorize` en el menú y los botones |
 | 10 | Seguridad con base de datos | Entidades `Usuario`, `Rol`, `Ruta`; `UsuarioDetailsService` (login contra la tabla usuario y roles `ROLE_`); `SecurityFilterChain` que arma los permisos recorriendo la tabla `ruta`; imagen del usuario en el menú |
 | 11 | CRUD de usuarios y registro | `UsuarioController` (modal agregar/modificar, eliminar), registro público con correo de activación (`RegistroController`, `RegistroService`, `CorreoService`), recordar contraseña, rol `USER` automático para usuarios nuevos |
+| 12 | Carrito de compras y facturación | Carrito en la sesión (`CarritoService`, `Item`), agregar por AJAX con token CSRF, modificar/eliminar ítems, facturar (`Factura`, `Venta`, `EstadoFactura`) rebajando existencias, consulta JPQL con *fetch join* y factura imprimible |
 
 ### Comentarios personales
 
@@ -72,6 +73,11 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   aleatoria de 40 caracteres y se le envía un enlace por correo; al abrirlo escoge su contraseña (que se
   guarda con BCrypt) y su foto.
   El correo se envía con una cuenta de Gmail usando una contraseña de aplicación.
+- **Semana 12:** el carrito no se guarda en la base de datos sino en la sesión; solo al facturar se crean la
+  factura y sus ventas (con `cascade`) y se rebajan las existencias, todo en una misma transacción. El botón
+  de las tarjetas usa AJAX y como hay Spring Security hay que mandar el token CSRF (por eso los `<meta>` en
+  el head). Guardar el `precioHistorico` en la venta tiene sentido: si mañana cambia el precio, la factura
+  vieja no cambia.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

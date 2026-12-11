@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <!-- Mensaje corto de error que se pinta por AJAX (por ejemplo si no hay existencias) -->
+        <div th:fragment="errorMensaje" class="alert alert-danger py-1 px-2 my-auto mx-2" role="alert">
+            <i class="fas fa-triangle-exclamation"></i> [[${mensaje}]]
+            <a th:href="@{/carrito/listado}" class="alert-link ms-1"><i class="fas fa-cart-shopping"></i></a>
+        </div>
+    </body>
+</html>

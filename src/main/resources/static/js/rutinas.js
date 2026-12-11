@@ -36,3 +36,26 @@ document.addEventListener('DOMContentLoaded', function () {
             toast.classList.remove('show'));
     }, 4000);
 });
+
+//Semana 12: agrega un producto al carrito por AJAX (sin recargar la página).
+//Spring Security exige el token CSRF en los POST, por eso se lee de los <meta> del head.
+function addCart(formulario) {
+    const csrfToken = $("meta[name='_csrf']").attr("content");
+    const csrfHeader = $("meta[name='_csrf_header']").attr("content");
+    $.ajax({
+        url: formulario.action,
+        type: 'POST',
+        data: $(formulario).serialize(),
+        beforeSend: function (xhr) {
+            if (csrfHeader && csrfToken) {
+                xhr.setRequestHeader(csrfHeader, csrfToken);
+            }
+        },
+        success: function (resultado) {
+            $('#resultBlock').html(resultado);
+        },
+        error: function () {
+            alert('No fue posible agregar el producto al carrito.');
+        }
+    });
+}
