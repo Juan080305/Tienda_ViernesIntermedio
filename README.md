@@ -20,6 +20,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 3 | Introducción a base de datos (JPA) y Aiven | Dependencias MySQL/JPA/Validation, conexión en `application.properties`, capas `Categoria` → `CategoriaRepository` → `CategoriaService` → `CategoriaController`, listado de categorías y base de datos en la nube con Aiven |
 | 4 | CRUD de categorías y Firebase Storage | Ventana modal para agregar/modificar, eliminar con confirmación genérica, mensajes tipo *toast*, `rutinas.js` + `categoria.js`, subida de imágenes a Firebase (`StorageConfig`, `FirebaseStorageService`) |
 | 5 | CRUD de productos | Se replica todo el CRUD de categoría hacia la tabla `producto`: `Producto`, `ProductoRepository`, `ProductoService`, `ProductoController`, plantillas y `producto.js` |
+| 6 | Asociaciones JPA y página de inicio con tarjetas | `@ManyToOne` Producto → Categoria y `@OneToMany` Categoria → productos; `IndexController` con pestañas por categoría (`/consultas/{idCategoria}`) y productos en tarjetas Bootstrap |
 
 ### Comentarios personales
 
@@ -42,6 +43,10 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 - **Semana 5:** lo que con categorías duró dos semanas, con productos salió en una clase: se copian las
   estructuras y se reemplaza `categoria` por `producto` (Ctrl+H) ajustando los atributos (precio en
   `BigDecimal`, existencias, detalle). Ahí se nota el valor de entender bien la plantilla base.
+- **Semana 6:** con las asociaciones ya no se trabaja con el `idCategoria` suelto sino con el objeto
+  `Categoria`; por eso el `select` del formulario se llama `categoria.idCategoria`. Lo más interesante fue que
+  `categoria.getProductos()` trae los productos sin escribir ninguna consulta. Las tarjetas ya traen el
+  botón del carrito, que se programa más adelante en el curso.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 //Semana 5: se replica lo aprendido con Categoria para la tabla producto
+//Semana 6: @Getter/@Setter (y no @Data) para que el toString/hashCode no entre en ciclo con Categoria
 /**
  *
  * @author jjtijerino
@@ -31,8 +32,11 @@ public class Producto implements Serializable {
     @Column(name = "id_producto")
     private Integer idProducto;
 
-    @Column(name = "id_categoria")
-    private Integer idCategoria;
+    //Semana 6: se sustituye el id por la asociación con Categoria
+    //private Integer idCategoria;
+    @ManyToOne
+    @JoinColumn(name = "id_categoria")
+    private Categoria categoria;
 
     @Column(unique = true, nullable = false, length = 50)
     @NotBlank

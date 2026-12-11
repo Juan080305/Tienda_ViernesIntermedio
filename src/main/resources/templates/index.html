@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <!-- Esta es la página principal del sitio web TechShop -->
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
         <header th:replace="~{general/fragmentos :: header}"></header>
 
-        <section class="container py-5 text-center">
-            <h1>[[#{aplicacion.titulo}]]</h1>
-            <p class="lead">[[#{plantilla.suTienda}]]</p>
-            <h2>[[#{index.nuestrosProductos}]]</h2>
-        </section>
+        <!-- Semana 6: las categorías como pestañas y los productos como tarjetas -->
+        <section th:replace="~{consultas/fragmentos :: tabs}"></section>
+        <section th:replace="~{consultas/fragmentos :: tarjetas(true)}"></section>
 
         <footer th:replace="~{general/fragmentos :: footer}"></footer>
     </body>
