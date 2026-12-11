@@ -8,8 +8,15 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 
 ## Cómo ejecutarlo
 
-1. Abrir el proyecto en NetBeans (con el plugin de Spring Boot) y dar *Clean and Build* (martillo y escoba).
-2. Ejecutar y abrir <http://localhost> (puerto 80, ver `application.properties`).
+1. Crear la base de datos ejecutando `src/main/resources/creaTablas.sql` en MySQL Workbench
+   (crea `techshop`, el usuario `usuario_prueba` y los datos de prueba).
+2. Copiar la llave de Firebase en `src/main/resources/firebase/` (no se sube a GitHub, ver `.gitignore`).
+3. Para el registro de usuarios poner en `application.properties` la cuenta de Gmail y su contraseña
+   de aplicación (`spring.mail.username` y `spring.mail.password`).
+4. Abrir el proyecto en NetBeans y dar *Clean and Build*; ejecutar y abrir <http://localhost> (puerto 80).
+5. Usuarios de prueba: `juan` / `123` (ADMIN), `rebeca` / `456` (VENDEDOR), `pedro` / `789` (USER).
+
+La organización de las prácticas se lleva en un tablero Kanban: ver [KANBAN.md](KANBAN.md).
 
 ## Bitácora semanal (portafolio)
 
