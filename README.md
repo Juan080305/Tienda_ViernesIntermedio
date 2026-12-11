@@ -18,6 +18,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 1 | Intro HTML, NetBeans, Git y Render | Proyecto Spring Boot `com.tienda`, `index.html`, páginas de ejemplo (`ejemplo2`, `multimedia`, `iframes`), `ProjectConfig`, `Dockerfile`, primer commit/push y despliegue en render.com |
 | 2 | Menú con Bootstrap e internacionalización | WebJars (Bootstrap, Font Awesome, jQuery), fragmentos Thymeleaf (`head`, `header`, `footer`), archivos `messages_*.properties` (es, en, fr, pt), `LocaleResolver` + `LocaleChangeInterceptor`, script `creaTablas.sql` |
 | 3 | Introducción a base de datos (JPA) y Aiven | Dependencias MySQL/JPA/Validation, conexión en `application.properties`, capas `Categoria` → `CategoriaRepository` → `CategoriaService` → `CategoriaController`, listado de categorías y base de datos en la nube con Aiven |
+| 4 | CRUD de categorías y Firebase Storage | Ventana modal para agregar/modificar, eliminar con confirmación genérica, mensajes tipo *toast*, `rutinas.js` + `categoria.js`, subida de imágenes a Firebase (`StorageConfig`, `FirebaseStorageService`) |
 
 ### Comentarios personales
 
@@ -33,6 +34,10 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   `findByActivoTrue` se arma solo con el nombre del método. `@Column` informa a la base de datos y
   `@NotBlank`/`@Size` validan antes de llegar a ella (seguridad por diseño). Lombok (`@Getter`, `@Setter`,
   `@RequiredArgsConstructor`) deja las clases mucho más limpias.
+- **Semana 4:** completamos el CRUD de categorías. Una sola ventana modal sirve para agregar y para
+  modificar (el JavaScript la llena con los `data-*` del botón) y la ventana de eliminar es genérica: recibe la
+  ruta y el nombre del id. Las imágenes se suben a Firebase y en la tabla solo queda el URL firmado.
+  Aprendí que el JSON de Firebase es una llave privada: no se debe subir a un repositorio público.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

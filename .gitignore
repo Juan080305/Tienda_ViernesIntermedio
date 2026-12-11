@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Credenciales (NO se suben a GitHub) ###
+# La llave de Firebase es privada: si un repositorio público la expone, Google la anula.
+src/main/resources/firebase/*.json
