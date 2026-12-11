@@ -23,6 +23,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 6 | Asociaciones JPA y página de inicio con tarjetas | `@ManyToOne` Producto → Categoria y `@OneToMany` Categoria → productos; `IndexController` con pestañas por categoría (`/consultas/{idCategoria}`) y productos en tarjetas Bootstrap |
 | 7 | Caso práctico 1 | Evaluación en un proyecto aparte; no hubo cambios en este repositorio esa semana |
 | 8 | Consultas | Misma consulta por rango de precios hecha de 3 formas: derivada, JPQL y SQL nativa; `ConsultaController`; fragmento reutilizable `formConsulta(color, texto, ruta)`; **Práctica 2**: consulta propia de productos por existencias |
+| 9 | Introducción a la seguridad | Spring Security con 3 usuarios en memoria (juan/ADMIN, rebeca/VENDEDOR, pedro/USUARIO), `SecurityFilterChain` por eslabones, login/logout, página de acceso denegado y `sec:authorize` en el menú y los botones |
 
 ### Comentarios personales
 
@@ -55,6 +56,11 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   como Oracle o SQL Server, como explicó el profesor). También me gustó factorizar los tres formularios en
   un solo fragmento que recibe parámetros. Para la práctica 2 hice una consulta derivada de inventario bajo:
   `findByExistenciasLessThanEqualOrderByExistenciasAsc`.
+- **Semana 9:** la cadena de seguridad se arma por eslabones: autorización de rutas, login, logout
+  (invalidando la sesión y borrando la cookie `JSESSIONID`), manejo de excepciones y sesiones. Probé con
+  los tres usuarios: Rebeca ve el menú pero no los botones de agregar/modificar/eliminar, y Pedro no ve el
+  menú y si escribe la ruta le sale "acceso denegado". Lo importante: ocultar un botón no es seguridad, la
+  seguridad real está en el `SecurityConfig`.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

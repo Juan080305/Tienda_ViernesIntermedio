@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
     <!-- Fragmento #1 que irá en el head de todas las páginas, así se incluye todo lo necesario de configuración-->
     <head th:fragment="head">
         <title>TechShop</title>
@@ -26,7 +27,8 @@
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                        <ul class="navbar-nav">
+                        <!-- Semana 9: el menú solo se genera para los roles ADMIN y VENDEDOR -->
+                        <ul class="navbar-nav" sec:authorize="hasAnyRole('ROLE_ADMIN','ROLE_VENDEDOR')">
                             <li class="nav-item px-2"><a class="nav-link" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a></li>
                             <li class="nav-item px-2"><a class="nav-link" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a></li>
                             <li class="nav-item px-2"><a class="nav-link" th:href="@{/consultas/listado}">[[#{plantilla.consultas}]]</a></li>
@@ -46,6 +48,30 @@
                         </ul>
                         <div id="resultBlock">
                         </div>
+                        <!-- Semana 9: opción de login si NO está autenticado -->
+                        <ul class="navbar-nav" sec:authorize="!isAuthenticated()">
+                            <li class="nav-item my-auto">
+                                <a class="nav-link" th:href="@{/login}">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span class="fs-6">[[#{login.login}]]</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <!-- Semana 9: nombre del usuario y logout si está autenticado -->
+                        <ul class="navbar-nav" sec:authorize="isAuthenticated()">
+                            <li class="nav-item my-auto text-white px-2">
+                                <i class="fas fa-user"></i>
+                                <span sec:authentication="name">Usuario</span>
+                            </li>
+                            <li class="nav-item my-auto">
+                                <form method="post" th:action="@{/logout}">
+                                    <button class="nav-link" type="submit">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        <span class="fs-6">Logout</span>
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </nav>
