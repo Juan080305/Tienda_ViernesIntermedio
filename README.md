@@ -17,6 +17,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 |---|---|---|
 | 1 | Intro HTML, NetBeans, Git y Render | Proyecto Spring Boot `com.tienda`, `index.html`, páginas de ejemplo (`ejemplo2`, `multimedia`, `iframes`), `ProjectConfig`, `Dockerfile`, primer commit/push y despliegue en render.com |
 | 2 | Menú con Bootstrap e internacionalización | WebJars (Bootstrap, Font Awesome, jQuery), fragmentos Thymeleaf (`head`, `header`, `footer`), archivos `messages_*.properties` (es, en, fr, pt), `LocaleResolver` + `LocaleChangeInterceptor`, script `creaTablas.sql` |
+| 3 | Introducción a base de datos (JPA) y Aiven | Dependencias MySQL/JPA/Validation, conexión en `application.properties`, capas `Categoria` → `CategoriaRepository` → `CategoriaService` → `CategoriaController`, listado de categorías y base de datos en la nube con Aiven |
 
 ### Comentarios personales
 
@@ -27,6 +28,11 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 - **Semana 2:** con los fragmentos de Thymeleaf ya no hay que repetir el menú en cada página: se escribe
   una vez en `general/fragmentos.html` y se reutiliza con `th:replace`. La internacionalización me pareció
   muy útil: los textos salen de `messages.properties` con `#{clave}` y cambian según `?lang=`.
+- **Semana 3:** la clase más importante hasta ahora. Entendí el flujo MVC completo: la entidad mapea la tabla,
+  el repositorio hereda de `JpaRepository` (ya trae insert/select/update/delete) y una consulta derivada como
+  `findByActivoTrue` se arma solo con el nombre del método. `@Column` informa a la base de datos y
+  `@NotBlank`/`@Size` validan antes de llegar a ella (seguridad por diseño). Lombok (`@Getter`, `@Setter`,
+  `@RequiredArgsConstructor`) deja las clases mucho más limpias.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian
