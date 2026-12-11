@@ -122,6 +122,36 @@ public class UsuarioService {
         asignarRol(usuario, rolStr);
     }
 
+    //Semana 13: nombres de los roles que tiene un usuario
+    @Transactional(readOnly = true)
+    public List<String> getRolesNombres(String username) {
+        var usuario = usuarioRepository.findByUsername(username);
+        List<String> nombres = new ArrayList<>();
+        if (usuario.isPresent()) {
+            for (Rol rol : usuario.get().getRoles()) {
+                nombres.add(rol.getRol());
+            }
+        }
+        return nombres;
+    }
+
+    //Semana 13: quita un rol a un usuario
+    @Transactional
+    public void eliminarRol(String username, String rolStr) {
+        var usuario = usuarioRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("El usuario " + username + " no existe."));
+        Rol rolEliminar = null;
+        for (Rol rol : usuario.getRoles()) {
+            if (rol.getRol().equals(rolStr)) {
+                rolEliminar = rol;
+            }
+        }
+        if (rolEliminar != null) {
+            usuario.getRoles().remove(rolEliminar);
+        }
+        usuarioRepository.save(usuario);
+    }
+
     private void asignarRol(Usuario usuario, String rolStr) {
         Rol rol = rolRepository.findByRol(rolStr)
                 .orElseThrow(() -> new IllegalArgumentException("El rol " + rolStr + " no existe."));

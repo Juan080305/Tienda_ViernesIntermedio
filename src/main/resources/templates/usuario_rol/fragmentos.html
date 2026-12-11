@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <body>
+        <!-- Fragmento para buscar un usuario y asignarle / quitarle roles -->
+        <section th:fragment="asignar" class="container py-4">
+            <h3 class="mb-3"><i class="fas fa-user-shield"></i> [[#{plantilla.titulo_gestion_roles}]]</h3>
+            <!-- Nota: en Thymeleaf 3.1 ya no existe #request, por eso se usa ${param.username} -->
+            <form th:action="@{/usuario_rol/buscar}" method="get" class="row g-2 mb-4">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" name="username" th:value="${param.username}"
+                           th:placeholder="#{accion.buscar_usuario}" required/>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search"></i> [[#{accion.buscar}]]</button>
+                </div>
+            </form>
+
+            <div th:if="${usuario != null}" class="row">
+                <div class="col-md-4">
+                    <div class="card text-center mb-3">
+                        <div class="card-body">
+                            <img th:if="${usuario.rutaImagen != null}" th:src="${usuario.rutaImagen}" alt=""
+                                 height="100" width="100" class="rounded-circle mb-2" style="object-fit: cover"/>
+                            <h5>[[${usuario.nombre + ' ' + usuario.apellidos}]]</h5>
+                            <p class="text-muted mb-0">[[${usuario.username}]] · [[${usuario.correo}]]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mb-3">
+                        <div class="card-header bg-success text-white"><h5 class="mb-0">[[#{role.usuario}]]</h5></div>
+                        <ul class="list-group list-group-flush">
+                            <li th:each="r : ${rolesAsignados}" class="list-group-item d-flex justify-content-between align-items-center">
+                                [[${r}]]
+                                <form th:action="@{/usuario_rol/eliminar}" method="post">
+                                    <input type="hidden" name="username" th:value="${usuario.username}"/>
+                                    <input type="hidden" name="rol" th:value="${r}"/>
+                                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-minus"></i></button>
+                                </form>
+                            </li>
+                            <li th:if="${rolesAsignados.empty}" class="list-group-item">[[#{role.no_asignados}]]</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card mb-3">
+                        <div class="card-header bg-info text-white"><h5 class="mb-0">[[#{role.agregar}]]</h5></div>
+                        <ul class="list-group list-group-flush">
+                            <li th:each="r : ${rolesDisponibles}" class="list-group-item d-flex justify-content-between align-items-center">
+                                [[${r}]]
+                                <form th:action="@{/usuario_rol/agregar}" method="post">
+                                    <input type="hidden" name="username" th:value="${usuario.username}"/>
+                                    <input type="hidden" name="rol" th:value="${r}"/>
+                                    <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-plus"></i></button>
+                                </form>
+                            </li>
+                            <li th:if="${rolesDisponibles.empty}" class="list-group-item">[[#{role.todos_asignados}]]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

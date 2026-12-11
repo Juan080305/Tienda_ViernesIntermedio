@@ -42,6 +42,15 @@
                                     [[#{plantilla.admin}]]</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>
+                                    <li><a class="dropdown-item" th:href="@{/constante/listado}">[[#{plantilla.constantes}]]</a></li>
+                                </ul>
+                            </li>
+                            <!-- Semana 13: seguridad > permisos (asignar roles a usuarios) -->
+                            <li class="nav-item dropdown px-2" sec:authorize="hasRole('ROLE_ADMIN')">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
+                                    [[#{plantilla.seguridad}]]</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" th:href="@{/usuario_rol/mantenimiento}">[[#{plantilla.permisos}]]</a></li>
                                 </ul>
                             </li>
                         </ul>

@@ -59,6 +59,8 @@
                     <div class="card text-center bg-success text-white mb-3">
                         <div class="card-body"><h3>[[#{carrito.totalCompra}]]</h3>
                             <h4 class="fs-3">[[${#numbers.formatCurrency(carritoTotal)}]]</h4>
+                            <!-- Semana 13: total en dólares con el tipo de cambio de la tabla constante -->
+                            <p class="mb-0" th:if="${montoDolares != null}">US$ [[${#numbers.formatDecimal(montoDolares, 1, 'COMMA', 2, 'POINT')}]]</p>
                         </div>
                     </div>
                     <div class="d-grid gap-2">

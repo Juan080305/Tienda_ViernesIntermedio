@@ -4,7 +4,6 @@ import com.tienda.domain.Usuario;
 import jakarta.mail.MessagingException;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,10 +22,12 @@ public class RegistroService {
     private final CorreoService correoService;
     private final UsuarioService usuarioService;
     private final MessageSource messageSource;
+    //Semana 13: la dirección del sitio ya no está en application.properties, es una constante de la BD
+    private final ConstanteService constanteService;
 
-    //Dirección del sitio para armar el enlace de activación (application.properties)
-    @Value("${servidor.http}")
-    private String servidor;
+    private String getServidor() {
+        return constanteService.demeValor("servidor.http");
+    }
 
     private String mensaje(String clave) {
         return messageSource.getMessage(clave, null, Locale.getDefault());
@@ -112,13 +113,13 @@ public class RegistroService {
 
     private void enviaCorreoActivar(Usuario usuario, String clave) throws MessagingException {
         String texto = String.format(mensaje("registro.correo.activar"),
-                usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
+                usuario.getNombre(), usuario.getApellidos(), getServidor(), usuario.getUsername(), clave);
         correoService.enviarCorreoHtml(usuario.getCorreo(), mensaje("registro.mensaje.activacion"), texto);
     }
 
     private void enviaCorreoRecordar(Usuario usuario, String clave) throws MessagingException {
         String texto = String.format(mensaje("registro.correo.recordar"),
-                usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
+                usuario.getNombre(), usuario.getApellidos(), getServidor(), usuario.getUsername(), clave);
         correoService.enviarCorreoHtml(usuario.getCorreo(), mensaje("registro.mensaje.recordar"), texto);
     }
 }

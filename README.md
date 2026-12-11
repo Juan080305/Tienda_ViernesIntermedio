@@ -27,6 +27,7 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
 | 10 | Seguridad con base de datos | Entidades `Usuario`, `Rol`, `Ruta`; `UsuarioDetailsService` (login contra la tabla usuario y roles `ROLE_`); `SecurityFilterChain` que arma los permisos recorriendo la tabla `ruta`; imagen del usuario en el menú |
 | 11 | CRUD de usuarios y registro | `UsuarioController` (modal agregar/modificar, eliminar), registro público con correo de activación (`RegistroController`, `RegistroService`, `CorreoService`), recordar contraseña, rol `USER` automático para usuarios nuevos |
 | 12 | Carrito de compras y facturación | Carrito en la sesión (`CarritoService`, `Item`), agregar por AJAX con token CSRF, modificar/eliminar ítems, facturar (`Factura`, `Venta`, `EstadoFactura`) rebajando existencias, consulta JPQL con *fetch join* y factura imprimible |
+| 13 | Constantes y permisos | Tabla `constante` administrable (`ConstanteController`), tipo de cambio para mostrar el total del carrito en dólares, `servidor.http` leído desde la BD, y Seguridad > Permisos para asignar/quitar roles (`UsuarioRolController`) |
 
 ### Comentarios personales
 
@@ -78,6 +79,9 @@ Thymeleaf, Bootstrap, MySQL (local y Aiven), Firebase Storage y Spring Security.
   de las tarjetas usa AJAX y como hay Spring Security hay que mandar el token CSRF (por eso los `<meta>` en
   el head). Guardar el `precioHistorico` en la venta tiene sentido: si mañana cambia el precio, la factura
   vieja no cambia.
+- **Semana 13:** las constantes permiten cambiar valores (tipo de cambio, dirección del servidor) sin
+  recompilar ni volver a desplegar. Con eso el carrito muestra el total en dólares. En la pantalla de
+  permisos tuve que usar `${param.username}` porque en Thymeleaf 3.1 ya no existe `#request`.
 
 > Nota: los archivos multimedia pesados de RecursosLec01 (`img/lunes.jpg`, `audios/musica.mp3`,
 > `videos/torpedo.mp4`) no se versionan; si se quieren ver las páginas de ejemplo completas se copian

@@ -1,6 +1,7 @@
 package com.tienda.controller;
 
 import com.tienda.service.CarritoService;
+import com.tienda.service.ConstanteService;
 import com.tienda.service.FacturaService;
 import java.security.Principal;
 import java.util.Locale;
@@ -26,6 +27,7 @@ public class CarritoController {
 
     private final CarritoService carritoService;
     private final FacturaService facturaService;
+    private final ConstanteService constanteService; //Semana 13: tipo de cambio
     private final MessageSource messageSource;
 
     private String mensaje(String clave) {
@@ -35,7 +37,11 @@ public class CarritoController {
     @GetMapping("/carrito/listado")
     public String listado(Model model) {
         model.addAttribute("items", carritoService.getItems());
-        model.addAttribute("carritoTotal", carritoService.calcularTotal());
+        var montoColones = carritoService.calcularTotal();
+        model.addAttribute("carritoTotal", montoColones);
+        //Semana 13: se muestra también el total en dólares usando la constante "dolar"
+        model.addAttribute("montoColones", montoColones);
+        model.addAttribute("montoDolares", constanteService.demeDolares(montoColones));
         return "carrito/listado";
     }
 
